@@ -1,0 +1,13 @@
+{
+    "order": 20,
+    "title": "Mermaid sequence diagram with blocks",
+    "summary": "Loops, alternatives, options, parallel and critical blocks, a break and nested colored rectangles.",
+    "draw": "mmdc",
+    "tool": "mermaid-cli",
+    "version": "12.2.0 (Mermaid 12.3.0)",
+    "command": "mmdc -i 04-blocks.mmd -o original.svg",
+    "source": "04-blocks.mmd",
+    "dialect": "mermaid",
+    "lang": "mermaid",
+    "note": "Both read the same text. zuzu draws each block with its label and keeps the colors of the rect blocks."
+}

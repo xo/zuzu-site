@@ -1,0 +1,13 @@
+{
+  "order": 70,
+  "title": "Vega-Lite map of unemployment",
+  "summary": "A choropleth of the unemployment of each county of the United States, from TopoJSON and a TSV file.",
+  "draw": "vegalite",
+  "tool": "vega-lite.js and vega.js",
+  "version": "6.5.0 and 6.4.0",
+  "command": "# vega-lite.compile, then new vega.View(...).toSVG(), as test/oracle/svg.mjs of zuzu runs them\nTZ=UTC node svg.mjs < job.json  # job.json names geo_choropleth.vl.json",
+  "source": "geo_choropleth.vl.json",
+  "dialect": "vegalite",
+  "lang": "json",
+  "note": "Both read the same spec and the same data. zuzu has the projections of d3-geo and reads TopoJSON in Go."
+}

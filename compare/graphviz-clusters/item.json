@@ -1,0 +1,13 @@
+{
+    "order": 50,
+    "title": "Graphviz graph with clusters",
+    "summary": "Two clusters of four nodes each, with edges between them and to a start and an end node.",
+    "draw": "dot",
+    "tool": "Graphviz dot",
+    "version": "16.1.2",
+    "command": "dot -Tsvg 10-cluster.dot -o original.svg",
+    "source": "10-cluster.dot",
+    "dialect": "dot",
+    "lang": "txt",
+    "note": "Both read the same DOT. Graphviz is a C program. zuzu lays out the graph in pure Go, with its own layered layout, so it needs no cgo and no program outside Go."
+}

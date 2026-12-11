@@ -1,0 +1,13 @@
+{
+  "order": 60,
+  "title": "Vega-Lite layered line chart",
+  "summary": "The carbon dioxide in the air at Mauna Loa, by year, with a label at the end of each decade.",
+  "draw": "vegalite",
+  "tool": "vega-lite.js and vega.js",
+  "version": "6.5.0 and 6.4.0",
+  "command": "# vega-lite.compile, then new vega.View(...).toSVG(), as test/oracle/svg.mjs of zuzu runs them\nTZ=UTC node svg.mjs < job.json  # job.json names layer_line_co2_concentration.vl.json",
+  "source": "layer_line_co2_concentration.vl.json",
+  "dialect": "vegalite",
+  "lang": "json",
+  "note": "Both read the same spec and the same data. zuzu compiles Vega-Lite to Vega in Go, and draws it in its own look, not in the look of Vega."
+}

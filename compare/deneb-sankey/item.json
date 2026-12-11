@@ -1,0 +1,13 @@
+{
+  "order": 90,
+  "title": "Deneb Sankey chart",
+  "summary": "A Sankey chart of flows between stages, from the examples of Deneb, the custom visual of Power BI.",
+  "draw": "vega",
+  "tool": "vega.js",
+  "version": "6.4.0",
+  "command": "# new vega.View(...).toSVG(), as test/oracle/svg.mjs of zuzu runs it\nTZ=UTC node svg.mjs < job.json  # job.json names sankey-chart.vg.json",
+  "source": "sankey-chart.vg.json",
+  "dialect": "vega",
+  "lang": "json",
+  "note": "A Deneb spec is a Vega or a Vega-Lite spec. vega.js draws it in Power BI. zuzu draws it in Go, with the data that the spec holds."
+}

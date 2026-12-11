@@ -1,0 +1,13 @@
+{
+    "order": 40,
+    "title": "Mermaid Gantt chart",
+    "summary": "Four sections of tasks, with done, active and critical tasks, dependencies, excluded weekends and a milestone.",
+    "draw": "mmdc",
+    "tool": "mermaid-cli",
+    "version": "12.2.0 (Mermaid 12.3.0)",
+    "command": "mmdc -i 02-syntax.mmd -o original.svg",
+    "source": "02-syntax.mmd",
+    "dialect": "mermaid",
+    "lang": "mermaid",
+    "note": "Both read the same text. zuzu compiles a Gantt chart to a Vega spec, and draws it with the axes of its own look."
+}

@@ -1,0 +1,13 @@
+{
+    "order": 30,
+    "title": "Mermaid git graph",
+    "summary": "Commits on main and on a branch, and a merge.",
+    "draw": "mmdc",
+    "tool": "mermaid-cli",
+    "version": "12.2.0 (Mermaid 12.3.0)",
+    "command": "mmdc -i 01-basic.mmd -o original.svg",
+    "source": "01-basic.mmd",
+    "dialect": "mermaid",
+    "lang": "mermaid",
+    "note": "Both read the same text. mermaid.js names each commit with a random id, so the labels differ. zuzu names them with a fixed id, so that the drawing is the same on each run."
+}

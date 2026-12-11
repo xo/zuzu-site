@@ -1,0 +1,84 @@
+---
+// Starlight's head, with the link to the Markdown twin of the page (D4), the
+// social image, the structured data of schema.org for search engines (D7),
+// and the script of the gallery.
+import Default from "@astrojs/starlight/components/Head.astro";
+import site from "../data/generated/site.json";
+
+const route = Astro.locals.starlightRoute;
+const base = Astro.site ?? new URL("https://zuzu.xoxo.sh");
+const path = Astro.url.pathname.replace(/\/$/, "");
+const twin = (path === "" ? "/index" : path) + ".md";
+const page = new URL(Astro.url.pathname, base).href;
+const image = new URL("/og.png", base).href;
+const title = route.entry.data.title;
+const description = route.entry.data.description ?? "";
+
+const code = {
+  "@type": "SoftwareSourceCode",
+  "@id": new URL("/#zuzu", base).href,
+  name: "zuzu",
+  description:
+    "A Go library that draws charts and diagrams in pure Go, with no cgo and no browser. It reads Vega, Vega-Lite, Deneb, Mermaid and Graphviz DOT, and writes SVG or PNG.",
+  codeRepository: "https://github.com/xo/zuzu",
+  programmingLanguage: { "@type": "ComputerLanguage", name: "Go" },
+  runtimePlatform: "Go",
+  license: "https://opensource.org/license/mit",
+  version: site.version,
+  url: base.href,
+  image,
+  keywords:
+    "Go, golang, charts, diagrams, Vega, Vega-Lite, Mermaid, Graphviz, DOT, SVG, PNG, data visualization, no cgo",
+};
+
+// The breadcrumbs: the site, the group of the page, and the page.
+const crumbs = [{ name: "zuzu", url: base.href }];
+const parts = path.split("/").filter(Boolean);
+if (parts.length > 1) {
+  const group = parts[0][0].toUpperCase() + parts[0].slice(1);
+  crumbs.push({ name: group, url: new URL(`/${parts[0]}/`, base).href });
+}
+if (parts.length > 0) crumbs.push({ name: title, url: page });
+
+const graph =
+  path === ""
+    ? [code, { "@type": "WebSite", name: "zuzu", url: base.href, description }]
+    : [
+        {
+          "@type": "TechArticle",
+          headline: title,
+          description,
+          url: page,
+          image,
+          about: { "@id": code["@id"] },
+          isPartOf: { "@type": "WebSite", name: "zuzu", url: base.href },
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: crumbs.map((c, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: c.name,
+            item: c.url,
+          })),
+        },
+      ];
+const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replaceAll(
+  "<",
+  "\\u003c"
+);
+---
+
+<Default>
+  <slot />
+</Default>
+<link rel="alternate" type="text/markdown" href={twin} title="This page as Markdown" />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="The zuzu logo, with charts and diagrams that zuzu drew" />
+<meta name="twitter:image" content={image} />
+<script type="application/ld+json" set:html={ld} />
+<script>
+  import "../scripts/gallery.ts";
+</script>

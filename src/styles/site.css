@@ -1,0 +1,406 @@
+/* The fonts of the site are the fonts that zuzu measures its text with:
+   IBM Plex Sans, and Excalifont for the look drawn by hand. An SVG of the
+   gallery is inline in the page, so it draws its text in these faces.
+   scripts/fonts.py writes them from the module of zuzu. */
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/IBMPlexSans-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/IBMPlexSans-Italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/IBMPlexSans-Medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/IBMPlexSans-MediumItalic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("/fonts/IBMPlexSans-SemiBold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: italic;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("/fonts/IBMPlexSans-SemiBoldItalic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Excalifont";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/Excalifont-Regular.woff2") format("woff2");
+}
+
+/* The colors of the site come from the logo: a cyan and a violet. The
+   column of the content is wider than Starlight's 45rem, for the grid of
+   the gallery. */
+:root {
+  --sl-font: "IBM Plex Sans", system-ui, sans-serif;
+  --sl-content-width: 58rem;
+  --sl-color-accent-low: #2a1660;
+  --sl-color-accent: #9d8cff;
+  --sl-color-accent-high: #e1dcff;
+  --zz-cyan: #2fd8f2;
+  --zz-violet: #8f4cf5;
+  --zz-card-border: var(--sl-color-gray-5);
+}
+
+:root[data-theme="light"] {
+  --sl-color-accent-low: #e6e0ff;
+  --sl-color-accent: #5b34d6;
+  --sl-color-accent-high: #2a1660;
+}
+
+.site-title img {
+  height: 2.1rem;
+  width: auto;
+}
+
+/* The hero of the home page. */
+.hero .tagline {
+  max-width: 38rem;
+}
+
+/* ---- the toolbar of the gallery ---- */
+
+.zz-toolbar {
+  position: sticky;
+  top: calc(var(--sl-nav-height) + 0.5rem);
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1.25rem;
+  margin: 1rem 0 1.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--zz-card-border);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--sl-color-bg) 92%, transparent);
+  backdrop-filter: blur(6px);
+  font-size: var(--sl-text-sm);
+}
+
+.zz-pane {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.zz-pane[hidden] {
+  display: none;
+}
+
+.zz-pane legend {
+  float: left;
+  margin-right: 0.25rem;
+  padding-top: 1.35rem;
+  font-weight: 600;
+  color: var(--sl-color-gray-2);
+}
+
+.zz-toolbar label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.zz-toolbar label span {
+  color: var(--sl-color-gray-3);
+}
+
+.zz-toolbar select {
+  min-width: 9rem;
+  max-width: 14rem;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--zz-card-border);
+  border-radius: 0.4rem;
+  background: var(--sl-color-bg-nav);
+  color: var(--sl-color-white);
+  font: inherit;
+}
+
+.zz-toolbar .zz-compare {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.4rem;
+  padding-bottom: 0.35rem;
+}
+
+.zz-compare input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--sl-color-accent);
+}
+
+.zz-status {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--sl-color-gray-3);
+}
+
+.zz-status:empty {
+  display: none;
+}
+
+/* ---- the groups and the grid of the gallery ---- */
+
+.zz-groups ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.6rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  font-size: var(--sl-text-sm);
+}
+
+.zz-groups a {
+  text-decoration: none;
+}
+
+.zz-groups span {
+  color: var(--sl-color-gray-3);
+}
+
+.zz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 2rem;
+}
+
+body.zz-side .zz-grid:not(.zz-grid--showcase) {
+  grid-template-columns: repeat(auto-fill, minmax(26rem, 1fr));
+}
+
+.zz-grid--showcase {
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+}
+
+.zz-card {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border: 1px solid var(--zz-card-border);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: var(--sl-color-bg-nav);
+  scroll-margin-top: 9rem;
+}
+
+.zz-card:target {
+  outline: 2px solid var(--sl-color-accent);
+}
+
+.zz-card__views {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  flex: 1;
+}
+
+.zz-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 8rem;
+  padding: 0;
+  background: var(--sl-color-gray-6);
+  transition: opacity 0.15s;
+}
+
+.zz-view[hidden] {
+  display: none;
+}
+
+.zz-view + .zz-view {
+  border-left: 1px solid var(--zz-card-border);
+}
+
+.zz-view.is-drawing {
+  opacity: 0.55;
+}
+
+.zz-view img,
+.zz-view svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  max-height: 32rem;
+  object-fit: contain;
+}
+
+.zz-view__note {
+  margin: 0;
+  padding: 0.3rem 0.6rem;
+  font-size: var(--sl-text-xs);
+  color: var(--sl-color-gray-3);
+}
+
+.zz-card figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.6rem 0.8rem 0.7rem;
+  border-top: 1px solid var(--zz-card-border);
+  font-size: var(--sl-text-sm);
+}
+
+.zz-card__title {
+  font-weight: 600;
+  color: var(--sl-color-white);
+  text-decoration: none;
+}
+
+.zz-card__desc {
+  color: var(--sl-color-gray-3);
+}
+
+.zz-card details summary {
+  cursor: pointer;
+  color: var(--sl-color-gray-2);
+}
+
+.zz-card__source pre {
+  max-height: 22rem;
+  margin: 0.4rem 0;
+  padding: 0.6rem;
+  overflow: auto;
+  border-radius: 0.4rem;
+  background: var(--sl-color-gray-6);
+  font-size: var(--sl-text-xs);
+  line-height: 1.45;
+  white-space: pre;
+}
+
+.zz-card__notes ul {
+  margin: 0.3rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--sl-color-gray-3);
+}
+
+.zz-error {
+  margin: 0.5rem;
+  color: var(--sl-color-red);
+  font-size: var(--sl-text-sm);
+}
+
+/* ---- the comparisons ---- */
+
+.zz-vs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.zz-vs figure {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border: 1px solid var(--zz-card-border);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.zz-vs > figure > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 34rem;
+  object-fit: contain;
+  background: #fff;
+}
+
+.zz-vs figcaption,
+.zz-card--bare figcaption {
+  padding: 0.4rem 0.8rem;
+  border-top: 1px solid var(--zz-card-border);
+  font-size: var(--sl-text-sm);
+  font-weight: 600;
+}
+
+@media (max-width: 50rem) {
+  .zz-vs {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- the images of a program ---- */
+
+.zz-outputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.zz-output {
+  margin: 0;
+}
+
+.zz-output img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--zz-card-border);
+  border-radius: 0.5rem;
+}
+
+.zz-output figcaption {
+  font-size: var(--sl-text-xs);
+  color: var(--sl-color-gray-3);
+}
+
+/* ---- the color schemes ---- */
+
+.zz-schemes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.3rem 1rem;
+  padding: 0;
+  list-style: none;
+  font-size: var(--sl-text-sm);
+}
+
+.zz-schemes li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.zz-swatch {
+  display: inline-flex;
+  border-radius: 0.25rem;
+  overflow: hidden;
+}
+
+.zz-swatch i {
+  width: 0.8rem;
+  height: 1rem;
+}

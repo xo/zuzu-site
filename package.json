@@ -1,0 +1,39 @@
+{
+    "name": "zuzu-site",
+    "private": true,
+    "type": "module",
+    "packageManager": "pnpm@12.26.0",
+    "scripts": {
+        "prepare-site": "node scripts/prepare.mjs",
+        "dev": "node scripts/prepare.mjs && astro dev",
+        "build": "node scripts/prepare.mjs && astro build",
+        "preview": "astro preview",
+        "check": "astro check",
+        "format": "prettier --write .",
+        "format:check": "prettier --check ."
+    },
+    "dependencies": {
+        "@astrojs/markdown-satteri": "0.4.10",
+        "@astrojs/starlight": "0.43.2",
+        "astro": "7.4.13",
+        "satteri": "0.11.7",
+        "sharp": "0.35.5"
+    },
+    "devDependencies": {
+        "@astrojs/check": "0.9.12",
+        "prettier": "3.10.1",
+        "prettier-plugin-astro": "1.1.2",
+        "starlight-links-validator": "0.27.0",
+        "typescript": "6.0.3"
+    },
+    "engines": {
+        "node": ">=22.23.4"
+    },
+    "devEngines": {
+        "packageManager": {
+            "name": "pnpm",
+            "version": "12.26.0",
+            "onFail": "error"
+        }
+    }
+}

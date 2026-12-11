@@ -1,0 +1,6 @@
+# Every crawler can read every page, including the crawlers of search
+# engines and of AI assistants (D7).
+User-agent: *
+Allow: /
+
+Sitemap: https://zuzu.xoxo.sh/sitemap-index.xml

@@ -1,0 +1,13 @@
+{
+    "order": 10,
+    "title": "Mermaid flowchart with subgraphs",
+    "summary": "A flowchart with three subgraphs and an edge between two of them.",
+    "draw": "mmdc",
+    "tool": "mermaid-cli",
+    "version": "12.2.0 (Mermaid 12.3.0)",
+    "command": "mmdc -i 10-subgraph.mmd -o original.svg",
+    "source": "10-subgraph.mmd",
+    "dialect": "mermaid",
+    "lang": "mermaid",
+    "note": "Both read the same text. mermaid-cli runs mermaid.js in headless Chrome. zuzu lays out the graph in Go, with its own look."
+}

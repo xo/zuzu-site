@@ -1,0 +1,5 @@
+* text=auto eol=lf
+
+# examples/ is a copy of the corpus of zuzu, byte for byte, made by cmd/sync.
+# git must not change its line ends.
+examples/** -text

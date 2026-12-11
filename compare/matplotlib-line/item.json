@@ -1,0 +1,15 @@
+{
+    "order": 100,
+    "title": "Matplotlib line chart",
+    "summary": "The price of five stocks from 2000 to 2010.",
+    "draw": "copy",
+    "tool": "Matplotlib",
+    "version": "3.11.2",
+    "command": "python3 plot.py",
+    "toolSource": "plot.py",
+    "toolLang": "python",
+    "source": "line.vl.json",
+    "dialect": "vegalite",
+    "lang": "json",
+    "note": "Matplotlib is a Python library, so the two sources differ: a Python program, and a Vega-Lite spec of eleven lines. The image of Matplotlib comes from the survey of zuzu, which drew the same data with the same calls."
+}

@@ -1,0 +1,37 @@
+# Runs the local check on every push and pull request. It publishes nothing:
+# a separate piece of work sets up the host of the site (W1). See
+# docs/DEPLOY.md.
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # pnpm/action-setup installs the pnpm that packageManager in
+      # package.json names, so it must run before setup-node caches the store.
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - run: pnpm install --frozen-lockfile
+      - run: bash scripts/precommit.sh
+        env:
+          SITE_URL: https://zuzu.xoxo.sh
