@@ -18,16 +18,17 @@ brotli.
 
 ## The host
 
-The site is at `https://zuzu.xoxo.sh`. A separate piece of work sets up the
-host, so this repository holds no workflow that publishes it. The host must:
+GitHub Pages serves the site at `https://zuzu.xoxo.sh`. The workflow
+`.github/workflows/check.yml` runs the local check on each push to `main`,
+uploads `dist/`, and publishes it. The source of Pages is "GitHub Actions",
+in the settings of the repository, and its custom domain is `zuzu.xoxo.sh`.
+The DNS of `zuzu.xoxo.sh` points to GitHub Pages. "Enforce HTTPS" is on.
 
-1. Serve `dist/` as static files, with `index.html` for a folder.
-2. Send `application/wasm` for `.wasm`, so that the browser compiles the
-   renderer as it downloads.
-3. Send `text/markdown; charset=utf-8` for `.md`, and `text/plain` for
-   `/llms.txt` and `/llms-full.txt`.
-4. Compress SVG, JSON, JavaScript, CSS, Markdown and WebAssembly.
-5. Send `404.html` for a missing page.
+The file `CNAME` in the root of the repository is from the first setup of
+Pages, which published the branch. The workflow does not read it.
+
+GitHub Pages sends `application/wasm` for `.wasm`, compresses the files that
+it sends, and sends `404.html` for a missing page.
 
 After the site is up, submit `https://zuzu.xoxo.sh/sitemap-index.xml` to
 Google Search Console and Bing Webmaster Tools. `docs/BACKLOG.md` lists the

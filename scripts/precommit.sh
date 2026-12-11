@@ -38,8 +38,11 @@ step "go vet" go vet ./cmd/... ./internal/... ./programs/...
 step "go vet wasm" env GOOS=js GOARCH=wasm go vet ./cmd/wasm
 step "go test" go test ./cmd/... ./internal/... ./programs/...
 step prettier pnpm exec prettier --check .
+# astro check reads src/data/generated/, which cmd/gen writes, so the files
+# of Go are made first, once, and the build reuses them.
+step prepare node scripts/prepare.mjs
 step "astro check" pnpm exec astro check
-step build pnpm --silent run build
+step build env ZUZU_SITE_SKIP_GO=1 pnpm --silent run build
 step "third-party loads" node scripts/check-dist.mjs
 
 echo

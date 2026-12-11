@@ -15,10 +15,11 @@ rules govern it:
 An item that is finished or abandoned keeps its heading and gains a status
 in that heading, as in `## W1. Title: Done`, with the date and what was done.
 
-## W1. Publish the site at zuzu.xoxo.sh
+## W1. Publish the site at zuzu.xoxo.sh: Done
 
-A separate piece of work sets up the host. [DEPLOY.md](DEPLOY.md) lists what
-the host must do. Files: `docs/DEPLOY.md`.
+Done on 2026-12-11. GitHub Pages serves the site from the workflow
+`.github/workflows/check.yml`, with the custom domain `zuzu.xoxo.sh`. See
+[DEPLOY.md](DEPLOY.md).
 
 ## W2. List zuzu where people look for it
 
