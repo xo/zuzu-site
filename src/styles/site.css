@@ -54,10 +54,12 @@
 
 /* The colors of the site come from the logo: a cyan and a violet. The
    column of the content is wider than Starlight's 45rem, for the grid of
-   the gallery. */
+   the gallery. The table of contents at the right is --zz-toc-width wide,
+   as on the other sites of xo. */
 :root {
   --sl-font: "IBM Plex Sans", system-ui, sans-serif;
   --sl-content-width: 58rem;
+  --zz-toc-width: 14rem;
   --sl-color-accent-low: #2a1660;
   --sl-color-accent: #9d8cff;
   --sl-color-accent-high: #e1dcff;
@@ -77,9 +79,71 @@
   width: auto;
 }
 
-/* The hero of the home page. */
+/* The hero of the home page. The logo holds the name of zuzu. On a phone,
+   it takes the place of the hidden title, and the tagline and the buttons
+   still show without a scroll. */
 .hero .tagline {
   max-width: 38rem;
+}
+
+.hero > img {
+  width: min(75%, 15rem);
+}
+
+/* On a wider screen, the logo stays above the text, in one column, and lines
+   up with the text at the left. */
+@media (min-width: 50rem) {
+  .hero {
+    grid-template-columns: 100%;
+    gap: 1.5rem;
+    padding-block: 2rem 1.5rem;
+  }
+
+  .hero > img {
+    order: 0;
+    width: min(100%, 18rem);
+    margin-inline: 0 auto;
+  }
+}
+
+/* The columns of a page, as on the other sites of xo. The table of contents
+   at the right is --zz-toc-width wide, and the content is in the middle of
+   the space between the two sidebars. A page with no table of contents,
+   such as the home page and the gallery, keeps the same columns and leaves
+   the place of the table empty, so that the content and the search box do
+   not move between pages. --__toc-width and --__main-column-fr are
+   variables of the header of Starlight, which places the search box at the
+   left edge of the content with them. */
+@media (min-width: 50rem) {
+  :root:not([data-has-toc]) {
+    --__toc-width: initial;
+  }
+}
+
+@media (min-width: 72rem) {
+  .right-sidebar-container {
+    width: var(--zz-toc-width);
+  }
+
+  .right-sidebar-panel .sl-container {
+    width: calc(var(--zz-toc-width) - 2 * var(--sl-sidebar-pad-x));
+    max-width: none;
+  }
+
+  :root[data-has-sidebar] .main-pane {
+    --sl-content-margin-inline: auto;
+    width: calc(100% - var(--zz-toc-width));
+  }
+
+  .header {
+    --__main-column-fr: calc(
+      (
+          100% + var(--__sidebar-pad, 0rem) - var(--zz-toc-width) -
+            var(--sl-content-inline-start, 0rem) - var(--sl-content-width)
+        ) /
+        2
+    );
+  }
 }
 
 /* ---- the toolbar of the gallery ---- */

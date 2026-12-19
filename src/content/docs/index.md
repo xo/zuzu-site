@@ -1,7 +1,9 @@
 ---
 title: "zuzu: charts and diagrams in pure Go"
 description: zuzu draws charts and diagrams in pure Go, with no cgo and no browser. It reads Vega, Vega-Lite, Deneb, Mermaid and Graphviz DOT, and writes SVG or PNG.
-template: splash
+tableOfContents: false
+prev: false
+next: false
 hero:
   tagline: Charts and diagrams in pure Go, with no cgo and no browser. zuzu reads Vega, Vega-Lite, Mermaid and Graphviz DOT, and writes SVG or PNG in a look of its own.
   image:
