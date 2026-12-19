@@ -22,7 +22,6 @@ export default defineConfig({
       logo: { src: "./src/assets/logo.svg", replacesTitle: true, alt: "zuzu" },
       favicon: "/favicon.svg",
       social: [{ icon: "github", label: "GitHub", href: "https://github.com/xo/zuzu" }],
-      editLink: { baseUrl: "https://github.com/xo/zuzu-site/edit/main/" },
       customCss: ["./src/styles/site.css"],
       expressiveCode: { themes: ["one-dark-pro", "one-light"] },
       components: { Head: "./src/components/Head.astro" },
