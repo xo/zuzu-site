@@ -46,21 +46,23 @@ brew install xo/xo/zuzu
 
 ### Debian and Ubuntu
 
-The apt repository at `apt.xoxo.sh` has zuzu for amd64 and arm64. The package holds the static program of a release and depends on nothing, so it installs on every release of Debian and Ubuntu.
+The apt repository at `apt.xoxo.sh` has zuzu for amd64 and arm64. The package holds the static program of a release and depends on nothing, so it installs on every release of Debian and Ubuntu. The repository holds the other programs of xo too, so the key and the source take the name `xo`. If you added the repository for another program of xo, go to step 3.
 
 1. Add the signing key and the repository:
 
    ```bash
    sudo install -d -m 0755 /etc/apt/keyrings
-   sudo curl -fsSLo /etc/apt/keyrings/zuzu.gpg https://apt.xoxo.sh/zuzu.gpg
-   echo 'deb [signed-by=/etc/apt/keyrings/zuzu.gpg] https://apt.xoxo.sh stable main' \
-     | sudo tee /etc/apt/sources.list.d/zuzu.list
+   sudo curl -fsSLo /etc/apt/keyrings/xo.gpg https://apt.xoxo.sh/zuzu.gpg
+   echo 'deb [signed-by=/etc/apt/keyrings/xo.gpg] https://apt.xoxo.sh stable main' \
+     | sudo tee /etc/apt/sources.list.d/xo.list
    ```
+
+   Add the repository only once. A second source for it with another key file stops `apt update` with the error "Conflicting values set for option Signed-By".
 
 2. Make sure that the key is the key of the repository. Its fingerprint is `676217B50889051349CA59A528421EF60123BBBF`:
 
    ```bash
-   gpg --show-keys /etc/apt/keyrings/zuzu.gpg
+   gpg --show-keys /etc/apt/keyrings/xo.gpg
    ```
 
 3. Install zuzu:
