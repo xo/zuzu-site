@@ -1,6 +1,6 @@
 # D2. Astro and Starlight build a static site
 
-Status: Proposed.
+Status: Decided.
 
 The site is static, built with Astro 7 and Starlight, as chromedp-site is.
 Its pages are Markdown files in this repository. Starlight gives the sidebar,

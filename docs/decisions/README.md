@@ -15,12 +15,12 @@ A new decision gets the next number and a file of its own, named
 `TestTheDecisionIndexIsComplete` fails when a decision has no row or a row is
 wrong.
 
-| #                                                                          | Decision                                                     | Status   |
-| -------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- |
-| [D1](D001-every-xo-repository-is-set-up-for-coding-agents-the-same-way.md) | Every xo repository is set up for coding agents the same way | Decided  |
-| [D2](D002-astro-and-starlight-build-a-static-site.md)                      | Astro and Starlight build a static site                      | Proposed |
-| [D3](D003-the-pages-load-nothing-from-another-host.md)                     | The pages load nothing from another host                     | Decided  |
-| [D4](D004-a-page-is-markdown-and-has-a-markdown-twin.md)                   | A page is Markdown, and has a Markdown twin                  | Decided  |
-| [D5](D005-the-gallery-is-static-and-the-browser-draws-the-variants.md)     | The gallery is static, and the browser draws the variants    | Decided  |
-| [D6](D006-the-site-uses-the-logo-of-zuzu.md)                               | The site uses the logo of zuzu                               | Decided  |
-| [D7](D007-the-site-is-at-https-zuzu-xoxo-sh.md)                            | The site is at https://zuzu.xoxo.sh                          | Decided  |
+| #                                                                          | Decision                                                     | Status  |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------ | ------- |
+| [D1](D001-every-xo-repository-is-set-up-for-coding-agents-the-same-way.md) | Every xo repository is set up for coding agents the same way | Decided |
+| [D2](D002-astro-and-starlight-build-a-static-site.md)                      | Astro and Starlight build a static site                      | Decided |
+| [D3](D003-the-pages-load-nothing-from-another-host.md)                     | The pages load nothing from another host                     | Decided |
+| [D4](D004-a-page-is-markdown-and-has-a-markdown-twin.md)                   | A page is Markdown, and has a Markdown twin                  | Decided |
+| [D5](D005-the-gallery-is-static-and-the-browser-draws-the-variants.md)     | The gallery is static, and the browser draws the variants    | Decided |
+| [D6](D006-the-site-uses-the-logo-of-zuzu.md)                               | The site uses the logo of zuzu                               | Decided |
+| [D7](D007-the-site-is-at-https-zuzu-xoxo-sh.md)                            | The site is at https://zuzu.xoxo.sh                          | Decided |
