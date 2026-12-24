@@ -1,5 +1,5 @@
 // title: The bridges of Königsberg
-// description: The undirected graph that Euler used in 1736. Four parts of the city, and seven bridges.
+// description: The undirected graph of 1736 that began graph theory. Four parts of the city, and seven bridges.
 graph konigsberg {
   rankdir=LR
   nodesep=0.9
