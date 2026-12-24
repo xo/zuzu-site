@@ -1,0 +1,26 @@
+// title: A short family tree of Unix
+// description: Rows of nodes that share a rank, one row for each period. A dashed edge is an influence, not shared code.
+digraph unix {
+  ranksep=0.6
+  node [shape=box, style=rounded]
+  { rank=same; y70 [label="1970s", shape=plaintext, style=""]; v1 [label="Research Unix"]; v7 [label="Version 7"]; bsd1 [label="BSD"] }
+  { rank=same; y80 [label="1980s", shape=plaintext, style=""]; sysv [label="System V"]; bsd4 [label="4.3BSD"]; next [label="NeXTSTEP"]; minix [label="Minix"] }
+  { rank=same; y90 [label="1990s", shape=plaintext, style=""]; solaris [label="Solaris"]; freebsd [label="FreeBSD"]; netbsd [label="NetBSD"]; openbsd [label="OpenBSD"]; linux [label="Linux"] }
+  { rank=same; y00 [label="2000s", shape=plaintext, style=""]; illumos [label="OpenSolaris"]; macos [label="Mac OS X"]; android [label="Android"] }
+  y70 -> y80 -> y90 -> y00 [arrowhead=none, style=dotted]
+  v1 -> v7
+  v1 -> bsd1
+  v7 -> sysv
+  bsd1 -> bsd4
+  bsd4 -> next
+  v7 -> minix [style=dashed]
+  sysv -> solaris
+  bsd4 -> freebsd
+  bsd4 -> netbsd
+  netbsd -> openbsd
+  minix -> linux [style=dashed]
+  solaris -> illumos
+  next -> macos
+  freebsd -> macos
+  linux -> android
+}

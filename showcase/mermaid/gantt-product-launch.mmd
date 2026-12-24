@@ -1,0 +1,18 @@
+%% title: The plan of a product launch
+%% description: A Gantt chart with sections, dependencies, critical tasks and milestones.
+gantt
+  title Product launch
+  dateFormat YYYY-MM-DD
+  axisFormat %b %d
+  section Design
+    Research           :done, research, 2026-03-02, 10d
+    Wireframes         :done, wire, after research, 8d
+    Visual design      :active, visual, after wire, 12d
+  section Build
+    API                :crit, api, after wire, 20d
+    Web application    :crit, web, after visual, 18d
+    Load tests         :load, after api, 8d
+  section Launch
+    Beta               :milestone, beta, after web, 0d
+    Fixes from the beta :fixes, after beta, 10d
+    Launch             :milestone, launch, after fixes, 0d

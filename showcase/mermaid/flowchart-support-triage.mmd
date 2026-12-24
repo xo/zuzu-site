@@ -1,0 +1,19 @@
+%% title: Triage of a support ticket
+%% description: A flowchart of decisions, with a class for the urgent path and a class for the end.
+flowchart TD
+  new([New ticket]) --> down{Is the service down?}
+  down -->|yes| page[Page the engineer on call]
+  down -->|no| known{Is it a known issue?}
+  known -->|yes| link[Send the workaround]
+  known -->|no| repro{Can you reproduce it?}
+  repro -->|yes| bug[/File a bug/]
+  repro -->|no| ask[Ask for the logs]
+  ask --> repro
+  page --> fix[Fix and write the report]
+  bug --> fix
+  link --> done([Close the ticket])
+  fix --> done
+  classDef urgent stroke:#d64545,stroke-width:3px
+  classDef finish stroke:#1f9d6b,stroke-width:3px
+  class page urgent
+  class done finish

@@ -49,6 +49,8 @@ add a row for it or delete it.
    `SOURCE` names the tag of zuzu, and it must match the version of zuzu in
    `go.mod`. `cmd/gen` stops when the two differ.
 
+   The examples that this repository writes are in `showcase/`.
+
 3. A page is a `.md` file, never `.mdx`. Anything that is more than Markdown
    is a directive: `::program`, `::gallery`, `::fronts`, `::showcase`,
    `::compare` or `::schemes`. A directive is in `src/lib/directives.mjs`,

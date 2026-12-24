@@ -1,0 +1,38 @@
+// title: The services of an online shop
+// description: A graph of services in clusters, with a shape for each kind of node and dashed edges for the events.
+digraph shop {
+  rankdir=LR
+  node [shape=box, style=rounded]
+  browser [label="Browser", shape=ellipse]
+  subgraph cluster_edge {
+    label="Edge"
+    cdn [label="CDN"]
+    gateway [label="API gateway"]
+  }
+  subgraph cluster_services {
+    label="Services"
+    catalog [label="Catalog"]
+    cart [label="Cart"]
+    orders [label="Orders"]
+    payments [label="Payments"]
+    mail [label="Mail"]
+  }
+  subgraph cluster_data {
+    label="Data"
+    node [shape=cylinder, style=""]
+    products [label="Products"]
+    sessions [label="Sessions"]
+    ledger [label="Ledger"]
+  }
+  events [label="Events", shape=parallelogram, style=""]
+  browser -> cdn
+  browser -> gateway
+  gateway -> {catalog cart orders}
+  catalog -> products
+  cart -> sessions
+  orders -> payments
+  payments -> ledger
+  orders -> events [style=dashed]
+  payments -> events [style=dashed]
+  events -> mail [style=dashed]
+}

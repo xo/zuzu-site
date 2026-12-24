@@ -1,0 +1,17 @@
+%% title: The containers of an online shop
+%% description: A C4 container diagram with a boundary, a database, a queue and an external system.
+C4Container
+  title Containers of an online shop
+  Person(buyer, "Buyer", "Orders products")
+  System_Boundary(shop, "Online shop") {
+    Container(web, "Web application", "TypeScript", "Shows the catalog and the cart")
+    Container(api, "API", "Go", "Holds the rules of the orders")
+    ContainerDb(db, "Database", "PostgreSQL", "Holds the products and the orders")
+    ContainerQueue(queue, "Queue", "NATS", "Carries the events of the orders")
+  }
+  System_Ext(pay, "Payment provider", "Charges the cards")
+  Rel(buyer, web, "Uses", "HTTPS")
+  Rel(web, api, "Calls", "JSON")
+  Rel(api, db, "Reads and writes", "SQL")
+  Rel(api, queue, "Publishes")
+  Rel(api, pay, "Charges", "HTTPS")

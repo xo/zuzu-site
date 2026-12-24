@@ -28,7 +28,7 @@ zuzu is a Go library. You give it a spec, which says what to draw from which dat
 go get github.com/xo/zuzu
 ```
 
-::showcase{items="vega-lite/layer_line_co2_concentration mermaid/sequence-04-blocks vega/sunburst graphviz/10-cluster vega-lite/geo_choropleth mermaid/gitgraph-03-cherry-pick deneb/sankey-chart vega-lite/trellis_barley"}
+::showcase{items="vega-lite/layer_line_co2_concentration mermaid/sequence-oauth vega/sunburst graphviz/library-schema vega-lite/geo_choropleth mermaid/gitgraph-release-train deneb/sankey-chart mermaid/architecture-web-service"}
 
 ## Three lines of Go
 

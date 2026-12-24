@@ -62,6 +62,30 @@ and draws it. An example whose source holds an emoji draws in the browser
 from its static image only, because the WebAssembly renderer has no emoji
 font.
 
+### The showcase
+
+`showcase/` holds the examples that this repository writes: diagrams of
+Mermaid and of DOT that show a real subject. They open the pages of their
+languages. To add one, write `showcase/mermaid/<slug>.mmd` or
+`showcase/dot/<slug>.dot`. Start it with two comments, `%%` in Mermaid and
+`//` in DOT:
+
+```text
+%% title: A CI pipeline
+%% description: A flowchart with subgraphs and a decision.
+```
+
+An image less than 900 pixels wide stays readable in its card.
+`internal/gallery` tests that zuzu reads each source with no issue.
+
+### Highlights and groups
+
+A page opens with the group "Highlights". The table `highlights` of
+`internal/gallery/groups.go` names its examples in order, and gives a title
+to each one of the corpus. The same file holds the groups of Vega and of
+Graphviz. After an update of `examples/`, a test names each example that is
+in no group.
+
 ## Comparisons
 
 A comparison is a folder of `compare/` with these files:

@@ -53,5 +53,6 @@ Hacker News and Reddit. `docs/BACKLOG.md` holds them as W2 and W3.
 
 1. Is a page for each example (W5) worth the size of the build?
 2. Do the comparisons need more tools, such as ECharts, Plotly or D2?
-3. Is 39 MB of WebAssembly, about 7.5 MB with brotli, an acceptable download
-   for the menus of the gallery, or does W4 come first?
+3. Answered on 2026-12-25: 39 MB of WebAssembly, about 7.5 MB with brotli, is
+   an acceptable download for the menus of the gallery, so W4 does not have
+   to come first.

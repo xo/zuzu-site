@@ -1,0 +1,20 @@
+%% title: The approval of a purchase
+%% description: A swimlane diagram, with one lane for each team that takes part.
+swimlane-beta LR
+  subgraph Employee
+    request([Request a purchase])
+    receive([Receive the order])
+  end
+  subgraph Manager
+    approve{Approve?}
+  end
+  subgraph Finance
+    budget{In the budget?}
+    order[Send the order]
+  end
+  request --> approve
+  approve -->|yes| budget
+  approve -->|no| request
+  budget -->|yes| order
+  budget -->|no| approve
+  order --> receive

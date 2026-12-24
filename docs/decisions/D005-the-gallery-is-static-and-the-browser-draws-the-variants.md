@@ -2,7 +2,7 @@
 
 Status: Proposed.
 
-The gallery shows 883 examples in 187 schemes, 2 modes and 2 looks. The build
+The gallery shows 908 examples in 187 schemes, 2 modes and 2 looks. The build
 draws each example in the scheme `zuzu`, in the light and the dark mode, with
 the standard look: 86 MB of SVG in about 3 seconds. These images are in the
 static HTML, so that a crawler sees them and a page works without JavaScript.

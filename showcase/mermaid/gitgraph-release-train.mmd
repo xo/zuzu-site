@@ -1,0 +1,23 @@
+%% title: A release and a hotfix
+%% description: A git graph with a feature branch, a release branch, tags and a hotfix.
+gitGraph
+  commit id: "init"
+  branch develop
+  commit id: "models"
+  branch feature/search
+  commit id: "index"
+  commit id: "ranking"
+  checkout develop
+  commit id: "logging"
+  merge feature/search id: "search"
+  branch release/1.0
+  commit id: "docs"
+  checkout main
+  merge release/1.0 id: "ship 1.0" tag: "v1.0.0"
+  branch hotfix
+  commit id: "fix login" type: HIGHLIGHT
+  checkout main
+  merge hotfix id: "ship 1.0.1" tag: "v1.0.1"
+  checkout develop
+  merge main id: "sync"
+  commit id: "filters"

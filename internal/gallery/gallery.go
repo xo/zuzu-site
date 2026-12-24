@@ -73,10 +73,15 @@ func DialectOf(name string) zuzu.Dialect {
 	return zuzu.Mermaid
 }
 
-// Collect returns the examples in the folder dir, in the order of the
-// gallery: by front end, then by group, then by title.
-func Collect(dir string) ([]Example, error) {
-	var all []Example
+// Collect returns the examples in the folder dir, a copy of the corpus of
+// zuzu, and in the folder showcase, in the order of the gallery: by front
+// end, then by group, then by slug. The highlights keep the order of their
+// table.
+func Collect(dir, showcase string) ([]Example, error) {
+	all, err := collectShowcase(showcase)
+	if err != nil {
+		return nil, err
+	}
 	specs := []struct {
 		front, folder string
 	}{
@@ -116,12 +121,15 @@ func Collect(dir string) ([]Example, error) {
 		base := strings.TrimSuffix(filepath.Base(p), ".dot")
 		all = append(all, Example{
 			Front:   "graphviz",
-			Group:   "Graphs",
+			Group:   groupOf(graphvizGroups, strings.TrimLeft(base, "0123456789-")),
 			Slug:    base,
 			Title:   titleOf(base),
 			File:    "dot/" + filepath.Base(p),
 			Dialect: "dot",
 		})
+	}
+	if err := highlight(all); err != nil {
+		return nil, err
 	}
 	order := map[string]int{}
 	for i, f := range Fronts {
@@ -132,6 +140,7 @@ func Collect(dir string) ([]Example, error) {
 			cmp.Compare(order[a.Front], order[b.Front]),
 			cmp.Compare(groupRank(a), groupRank(b)),
 			strings.Compare(a.Group, b.Group),
+			cmp.Compare(highlightRank(a), highlightRank(b)),
 			strings.Compare(a.Slug, b.Slug),
 		)
 	})
@@ -171,7 +180,7 @@ func specExample(dir, front, path string) (Example, error) {
 	case "vega-lite":
 		ex.Group = liteGroup(base)
 	case "vega":
-		ex.Group = "Vega"
+		ex.Group = groupOf(vegaGroups, base)
 	default:
 		ex.Group = "Deneb"
 	}
@@ -246,12 +255,21 @@ func liteGroup(base string) string {
 			return g.group
 		}
 	}
-	return "More examples"
+	return more
 }
 
 // groupRank returns the place of the group of an example on its page. A
 // group that the tables do not name goes after the others.
 func groupRank(ex Example) int {
+	if ex.Group == Highlights {
+		return -1
+	}
+	switch ex.Front {
+	case "vega":
+		return rankOf(vegaGroups, ex.Group)
+	case "graphviz":
+		return rankOf(graphvizGroups, ex.Group)
+	}
 	if ex.Front == "vega-lite" {
 		for i, g := range liteGroups {
 			if g.group == ex.Group {
@@ -267,6 +285,21 @@ func groupRank(ex Example) int {
 		return len(mermaidOrder)
 	}
 	return 0
+}
+
+// highlightRank returns the place of an example in the highlights of its
+// front end, or the place after them for one that the table does not name.
+// It returns 0 for an example of another group.
+func highlightRank(ex Example) int {
+	if ex.Group != Highlights {
+		return 0
+	}
+	picks := highlights[ex.Front]
+	i := slices.IndexFunc(picks, func(p pick) bool { return p.slug == ex.Slug })
+	if i < 0 {
+		return len(picks)
+	}
+	return i
 }
 
 // mermaidOrder is the order of the kinds of Mermaid on the page: the common
@@ -310,6 +343,14 @@ func kindTitle(kind string) string {
 	return titleOf(kind)
 }
 
+// titleWords spells the words of a name of a file that a title does not
+// write in lower case.
+var titleWords = map[string]string{
+	"1d": "1D", "2d": "2D", "api": "API", "bt": "BT", "ci": "CI", "co2": "CO2", "css": "CSS",
+	"csv": "CSV", "er": "ER", "html": "HTML", "iqr": "IQR", "lr": "LR", "rl": "RL", "tb": "TB", "utc": "UTC",
+	"x11": "X11", "yaml": "YAML",
+}
+
 // titleOf returns a title from a name of a file: the words of the name,
 // with a capital letter first and no number in front.
 func titleOf(base string) string {
@@ -318,7 +359,13 @@ func titleOf(base string) string {
 		s = base
 	}
 	s = strings.NewReplacer("_", " ", "-", " ").Replace(s)
-	r := []rune(s)
+	words := strings.Fields(s)
+	for i, w := range words {
+		if t, ok := titleWords[strings.ToLower(w)]; ok {
+			words[i] = t
+		}
+	}
+	r := []rune(strings.Join(words, " "))
 	r[0] = unicode.ToUpper(r[0])
 	return string(r)
 }

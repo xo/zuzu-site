@@ -1,0 +1,39 @@
+// title: The schema of a library
+// description: Tables drawn with HTML labels, with an edge from the port of each foreign key to the key that it names.
+digraph library {
+  rankdir=LR
+  nodesep=0.5
+  ranksep=1.1
+  node [shape=plaintext]
+  edge [arrowhead=crow, arrowtail=tee, dir=both]
+  authors [label=<
+    <table border="0" cellborder="1" cellspacing="0" cellpadding="6">
+      <tr><td bgcolor="lightblue"><b>authors</b></td></tr>
+      <tr><td port="id" align="left">id: integer</td></tr>
+      <tr><td align="left">name: text</td></tr>
+    </table>>]
+  books [label=<
+    <table border="0" cellborder="1" cellspacing="0" cellpadding="6">
+      <tr><td bgcolor="lightblue"><b>books</b></td></tr>
+      <tr><td port="id" align="left">id: integer</td></tr>
+      <tr><td port="author" align="left">author_id: integer</td></tr>
+      <tr><td align="left">title: text</td></tr>
+      <tr><td align="left">isbn: text</td></tr>
+    </table>>]
+  members [label=<
+    <table border="0" cellborder="1" cellspacing="0" cellpadding="6">
+      <tr><td bgcolor="lightblue"><b>members</b></td></tr>
+      <tr><td port="id" align="left">id: integer</td></tr>
+      <tr><td align="left">email: text</td></tr>
+    </table>>]
+  loans [label=<
+    <table border="0" cellborder="1" cellspacing="0" cellpadding="6">
+      <tr><td bgcolor="lightblue"><b>loans</b></td></tr>
+      <tr><td port="book" align="left">book_id: integer</td></tr>
+      <tr><td port="member" align="left">member_id: integer</td></tr>
+      <tr><td align="left">due: date</td></tr>
+    </table>>]
+  authors:id -> books:author
+  books:id -> loans:book
+  members:id -> loans:member
+}

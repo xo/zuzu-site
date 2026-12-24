@@ -1,0 +1,19 @@
+// title: The bridges of Königsberg
+// description: The undirected graph that Euler used in 1736. Four parts of the city, and seven bridges.
+graph konigsberg {
+  rankdir=LR
+  nodesep=0.9
+  ranksep=1.4
+  node [shape=circle, width=1.1, fixedsize=true]
+  north [label="North\nbank"]
+  island [label="Kneiphof"]
+  south [label="South\nbank"]
+  east [label="Lomse"]
+  north -- island
+  north -- island
+  south -- island
+  south -- island
+  north -- east
+  island -- east
+  south -- east
+}

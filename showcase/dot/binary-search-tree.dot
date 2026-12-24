@@ -1,0 +1,25 @@
+// title: A binary search tree
+// description: Records with a port for each child, which keep the left and the right child apart.
+digraph tree {
+  nodesep=0.35
+  node [shape=record]
+  n50 [label="<l>|<k> 50|<r>"]
+  n30 [label="<l>|<k> 30|<r>"]
+  n70 [label="<l>|<k> 70|<r>"]
+  n20 [label="<l>|<k> 20|<r>"]
+  n40 [label="<l>|<k> 40|<r>"]
+  n60 [label="<l>|<k> 60|<r>"]
+  n80 [label="<l>|<k> 80|<r>"]
+  n35 [label="<l>|<k> 35|<r>"]
+  n45 [label="<l>|<k> 45|<r>"]
+  n75 [label="<l>|<k> 75|<r>"]
+  n50:l -> n30:k
+  n50:r -> n70:k
+  n30:l -> n20:k
+  n30:r -> n40:k
+  n70:l -> n60:k
+  n70:r -> n80:k
+  n40:l -> n35:k
+  n40:r -> n45:k
+  n80:l -> n75:k
+}

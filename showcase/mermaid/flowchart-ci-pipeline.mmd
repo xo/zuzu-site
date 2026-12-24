@@ -1,0 +1,18 @@
+%% title: A CI pipeline
+%% description: A flowchart with subgraphs, a decision and a dotted link back to the start.
+flowchart TD
+  push([Push to a branch]) --> lint
+  subgraph checks[Checks]
+    lint[Lint] --> unit[Unit tests]
+    lint --> build[Build]
+    unit --> e2e[Browser tests]
+    build --> e2e
+  end
+  e2e --> review{Approved?}
+  subgraph release[Release]
+    image[Build the image] --> registry[(Registry)]
+    registry --> staging[Staging]
+    staging --> prod[Production]
+  end
+  review -->|yes| image
+  review -.->|changes| push

@@ -1,0 +1,25 @@
+// title: The network of an office
+// description: An undirected graph with clusters for the zones, a label on the uplinks and colors from ColorBrewer.
+graph office {
+  node [shape=box, style="rounded,filled", colorscheme=blues9, fillcolor=2]
+  internet [label="Internet", shape=ellipse, fillcolor=1]
+  firewall [label="Firewall", colorscheme=reds9, fillcolor=2]
+  core [label="Core switch", fillcolor=4]
+  internet -- firewall [label="1 Gbit/s"]
+  firewall -- core [label="10 Gbit/s", penwidth=3]
+  subgraph cluster_office {
+    label="Office"
+    wifi [label="Wi-Fi"]
+    desks [label="Desks"]
+    printer [label="Printer"]
+  }
+  subgraph cluster_servers {
+    label="Servers"
+    build [label="Build"]
+    files [label="Files"]
+    backup [label="Backup"]
+    files -- backup [style=dashed]
+  }
+  core -- {wifi desks printer}
+  core -- {build files} [penwidth=2]
+}

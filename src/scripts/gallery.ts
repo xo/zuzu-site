@@ -172,6 +172,9 @@ function inject(card: HTMLElement, view: HTMLElement, svg: string, note = "") {
   if (el) {
     el.setAttribute("role", "img");
     el.setAttribute("aria-label", label);
+    // The first shape of zuzu is the background of the page. The view takes
+    // its color, so that the image does not sit in a box of another color.
+    view.style.background = el.querySelector(":scope > rect")?.getAttribute("fill") ?? "";
   }
 }
 
@@ -220,6 +223,7 @@ async function drawView(card: HTMLElement, view: HTMLElement, pane: Pane) {
     ))) as Drawing;
     if (view.dataset.key !== key) return;
     if (d.error || !d.svg) {
+      view.style.background = "";
       view.innerHTML = `<p class="zz-error">zuzu could not draw this: ${d.error ?? "no SVG"}</p>`;
       return;
     }

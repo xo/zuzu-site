@@ -1,0 +1,34 @@
+%% title: Payment providers
+%% description: A class diagram with an interface, two implementations, a composition and cardinalities.
+classDiagram
+  class Provider {
+    <<interface>>
+    +charge(amount Money) Receipt
+    +refund(id string) error
+  }
+  class CardProvider {
+    -apiKey string
+    +charge(amount Money) Receipt
+    +refund(id string) error
+  }
+  class BankProvider {
+    -iban string
+    +charge(amount Money) Receipt
+    +refund(id string) error
+  }
+  class Checkout {
+    -provider Provider
+    +pay(cart Cart) Receipt
+  }
+  class Cart {
+    +total() Money
+  }
+  class Item {
+    +name string
+    +price Money
+  }
+  Provider <|.. CardProvider
+  Provider <|.. BankProvider
+  Checkout --> Provider : uses
+  Checkout ..> Cart : reads
+  Cart "1" *-- "1..*" Item : holds

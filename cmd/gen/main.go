@@ -65,6 +65,9 @@ func run(ctx context.Context, jobs int, only string) error {
 	if err := copyTree("examples", filepath.Join("public", "examples")); err != nil {
 		return err
 	}
+	if err := copyTree("showcase", filepath.Join("public", "examples", "showcase")); err != nil {
+		return err
+	}
 	g, err := drawGallery(ctx, jobs, only)
 	if err != nil {
 		return err
@@ -152,9 +155,10 @@ func hasEmoji(src []byte) bool {
 	return false
 }
 
-// drawGallery draws each example of the folder examples in each variant.
+// drawGallery draws each example of the folders examples and showcase in
+// each variant.
 func drawGallery(ctx context.Context, jobs int, only string) (*galleryData, error) {
-	all, err := gallery.Collect("examples")
+	all, err := gallery.Collect("examples", "showcase")
 	if err != nil {
 		return nil, err
 	}
@@ -186,7 +190,7 @@ func drawGallery(ctx context.Context, jobs int, only string) (*galleryData, erro
 
 // drawExample draws one example in each variant, and writes each SVG.
 func drawExample(ctx context.Context, loader zuzu.Loader, e *exampleData) {
-	src, err := os.ReadFile(filepath.Join("examples", filepath.FromSlash(e.File)))
+	src, err := os.ReadFile(gallery.SourcePath(e.File))
 	if err != nil {
 		e.Errors = append(e.Errors, err.Error())
 		return

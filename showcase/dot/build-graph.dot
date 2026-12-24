@@ -1,0 +1,24 @@
+// title: The steps of a build
+// description: A graph of dependencies, with a color for each kind of target and the critical path in bold.
+digraph build {
+  rankdir=LR
+  node [shape=box, style="rounded,filled", fillcolor="#e6f0ff"]
+  schema [label="schema.proto", shape=note, style=filled, fillcolor="#fff3d6"]
+  styles [label="styles.css", shape=note, style=filled, fillcolor="#fff3d6"]
+  source [label="*.go", shape=note, style=filled, fillcolor="#fff3d6"]
+  gen [label="Generate the code"]
+  bundle [label="Bundle the assets"]
+  compile [label="Compile"]
+  test [label="Test"]
+  image [label="Build the image"]
+  sign [label="Sign"]
+  release [label="Release", fillcolor="#d8f5e3"]
+  edge [penwidth=1]
+  styles -> bundle
+  bundle -> image
+  source -> compile
+  test -> sign
+  edge [penwidth=3, color="#d6604d"]
+  schema -> gen -> compile -> image -> sign -> release
+  compile -> test [penwidth=1, color="#7a8599"]
+}

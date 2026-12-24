@@ -8,8 +8,8 @@ The site has these parts:
 
 - Guides, each built around a Go program in `programs/`, which a test runs
   against the zuzu of `go.mod`.
-- A gallery of 883 examples, the test corpus of zuzu, drawn by zuzu in any
-  color scheme and either look, next to each other if you want.
+- A gallery of 908 examples, most of them the test corpus of zuzu, drawn by
+  zuzu in any color scheme and either look, next to each other if you want.
 - A page that compares zuzu with vega.js, mermaid-cli, Graphviz and
   Matplotlib, with both sources and both images.
 - A Markdown twin of each page, `/llms.txt` and `/llms-full.txt`, for coding

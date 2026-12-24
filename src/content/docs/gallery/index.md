@@ -7,7 +7,7 @@ sidebar:
 tableOfContents: false
 ---
 
-Each page of the gallery shows every example of one language, with its source and the image that zuzu drew. The sources are the test corpus of zuzu: the examples of Vega and Vega-Lite, the examples of Deneb, and the fixtures of Mermaid and of Graphviz. zuzu reads each source as it is.
+Each page of the gallery shows the examples of one language, with the source of each and the image that zuzu drew. A page opens with its highlights. The highlights of Mermaid and of Graphviz are written for this site. The other sources are the test corpus of zuzu: the examples of Vega and Vega-Lite, the examples of Deneb, and small diagrams of Mermaid and of Graphviz that each test one feature. zuzu reads each source as it is.
 
 ::fronts
 
@@ -23,4 +23,4 @@ Check "Side by side" to show each example twice, in two choices of the three men
 
 ## Some examples
 
-::showcase{items="vega-lite/stacked_area_stream vega-lite/layer_line_co2_concentration vega/tree-layout vega/world-map mermaid/mindmap-01-basic mermaid/c4-01-context mermaid/fixtures-10-subgraph mermaid/architecture-01-basic deneb/parliament-chart graphviz/10-cluster vega-lite/rect_heatmap vega-lite/boxplot_minmax_2D_vertical"}
+::showcase{items="vega-lite/stacked_area_stream vega-lite/layer_line_co2_concentration vega/volcano-contours mermaid/architecture-web-service mermaid/er-online-shop graphviz/microservices deneb/parliament-chart vega-lite/rect_heatmap_weather mermaid/mindmap-observability vega/earthquakes graphviz/tcp-states mermaid/sankey-site-traffic"}

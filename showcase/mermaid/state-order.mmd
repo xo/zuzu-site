@@ -1,0 +1,19 @@
+%% title: The life of an order
+%% description: A state diagram with a composite state and a note.
+stateDiagram-v2
+  [*] --> Draft
+  Draft --> Placed : check out
+  Placed --> Cancelled : cancel
+  Placed --> Fulfillment : payment accepted
+  state Fulfillment {
+    [*] --> Picking
+    Picking --> Packed
+    Packed --> Shipped : courier collects
+    Shipped --> [*]
+  }
+  Fulfillment --> Delivered
+  Delivered --> Returned : return within 30 days
+  Delivered --> [*]
+  Returned --> [*]
+  Cancelled --> [*]
+  note right of Placed : The stock is reserved here

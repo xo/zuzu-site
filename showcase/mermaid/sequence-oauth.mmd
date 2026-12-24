@@ -1,0 +1,24 @@
+%% title: OAuth 2.0 with PKCE
+%% description: The authorization code flow with numbered messages, activations, a note and an alternative.
+sequenceDiagram
+  autonumber
+  actor User
+  participant App
+  participant Auth as Authorization server
+  participant API
+  User->>App: Sign in
+  App->>App: Make the verifier and the challenge
+  App->>Auth: Authorize with the challenge
+  Auth->>User: Ask for consent
+  User-->>Auth: Approve
+  Auth-->>App: Authorization code
+  App->>+Auth: Code and verifier
+  Note over Auth: The hash of the verifier<br/>must match the challenge
+  alt The verifier matches
+    Auth-->>App: Access token
+    App->>+API: Request with the token
+    API-->>-App: Data
+  else It does not match
+    Auth-->>App: 400 invalid_grant
+  end
+  deactivate Auth

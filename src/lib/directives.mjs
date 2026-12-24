@@ -137,6 +137,14 @@ function altOf(ex, front) {
   return `${ex.title}, a ${front.title} example that zuzu drew${what}`;
 }
 
+/**
+ * sourcePath returns the path of the source of an example from the root of
+ * the repository, as SourcePath of internal/gallery does.
+ */
+function sourcePath(ex) {
+  return ex.file.startsWith("showcase/") ? ex.file : `examples/${ex.file}`;
+}
+
 /** sourceLang returns the language of the code block of a source. */
 function sourceLang(ex) {
   return ex.dialect === "vega" || ex.dialect === "vegalite"
@@ -169,7 +177,7 @@ function card(ex, front, { source = true } = {}) {
       `</ul></details>`;
   }
   if (source) {
-    const text = readFileSync(new URL(`examples/${ex.file}`, root), "utf8");
+    const text = readFileSync(new URL(sourcePath(ex), root), "utf8");
     caption +=
       `<details class="zz-card__source"><summary>Source</summary>` +
       `<pre><code class="language-${sourceLang(ex)}">${oneLine(text)}</code></pre>` +
@@ -265,7 +273,7 @@ export function galleryHTML(id, where = "a page") {
     .map(
       ([g, list]) =>
         (groups.size > 1 ? `<h2 id="${slugOf(g)}">${escape(g)}</h2>` : "") +
-        `<div class="zz-grid not-content">${list.map((ex) => card(ex, front)).join("")}</div>`
+        `<div class="zz-grid${g === "Highlights" ? " zz-grid--highlights" : ""} not-content">${list.map((ex) => card(ex, front)).join("")}</div>`
     )
     .join("");
   return toolbarHTML(site) + nav + body;

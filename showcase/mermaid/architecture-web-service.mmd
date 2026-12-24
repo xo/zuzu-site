@@ -1,0 +1,22 @@
+%% title: The architecture of a web service
+%% description: An architecture diagram with groups, icons and edges between the sides of the services.
+architecture-beta
+  group edge(internet)[Edge]
+  group app(cloud)[Application]
+  group data(database)[Data]
+
+  service cdn(internet)[CDN] in edge
+  service web(server)[Web] in app
+  service api(server)[API] in app
+  service jobs(server)[Jobs] in app
+  service cache(disk)[Cache] in data
+  service db(database)[Database] in data
+  service files(disk)[Files] in data
+
+  cdn:R --> L:web
+  web:R --> L:api
+  api:B --> T:jobs
+  api:R --> L:cache
+  cache:B -- T:db
+  jobs:R --> L:db
+  db:B -- T:files

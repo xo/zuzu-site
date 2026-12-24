@@ -1,0 +1,20 @@
+// title: A hash map with chains
+// description: A record of buckets, with an edge from the port of each bucket to its list of entries.
+digraph hashmap {
+  rankdir=LR
+  nodesep=0.25
+  node [shape=record]
+  buckets [label="<b0> 0|<b1> 1|<b2> 2|<b3> 3|<b4> 4|<b5> 5"]
+  apple [label="{<k> apple|3|<n>}"]
+  plum [label="{<k> plum|8|<n>}"]
+  fig [label="{<k> fig|1|<n>}"]
+  pear [label="{<k> pear|5|<n>}"]
+  lime [label="{<k> lime|2|<n>}"]
+  kiwi [label="{<k> kiwi|9|<n>}"]
+  buckets:b0 -> apple:k
+  apple:n -> plum:k
+  buckets:b2 -> fig:k
+  buckets:b4 -> pear:k
+  pear:n -> lime:k
+  lime:n -> kiwi:k
+}
