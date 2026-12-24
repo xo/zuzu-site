@@ -152,7 +152,9 @@ func firstTarget(path string) (map[string]bool, error) {
 // describe returns the tag and the commit of the checkout in dir, one to a
 // line.
 func describe(dir string) (string, error) {
-	tag, err := exec.Command("git", "-C", dir, "describe", "--tags", "--always").Output()
+	// The modules of zuzu in folders, such as elk, have tags of their own on
+	// the same commit, so only a tag that starts with v counts.
+	tag, err := exec.Command("git", "-C", dir, "describe", "--tags", "--always", "--match", "v*").Output()
 	if err != nil {
 		return "", fmt.Errorf("git describe: %w", err)
 	}
