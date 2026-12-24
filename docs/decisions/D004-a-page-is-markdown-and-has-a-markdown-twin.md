@@ -1,6 +1,6 @@
 # D4. A page is Markdown, and has a Markdown twin
 
-Status: Proposed.
+Status: Decided.
 
 A page is a `.md` file. Anything that is more than Markdown is a directive of
 `src/lib/directives.mjs`, such as `::program` and `::gallery`, which writes

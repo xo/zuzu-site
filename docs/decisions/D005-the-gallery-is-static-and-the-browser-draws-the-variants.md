@@ -1,6 +1,6 @@
 # D5. The gallery is static, and the browser draws the variants
 
-Status: Proposed.
+Status: Decided.
 
 The gallery shows 908 examples in 187 schemes, 2 modes and 2 looks. The build
 draws each example in the scheme `zuzu`, in the light and the dark mode, with

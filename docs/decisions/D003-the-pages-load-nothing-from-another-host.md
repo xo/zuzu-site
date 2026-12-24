@@ -1,6 +1,6 @@
 # D3. The pages load nothing from another host
 
-Status: Proposed.
+Status: Decided.
 
 The pages load no font, script, style, image or analytics from another host,
 as in chromedp-site. A reader is not tracked, and the site works when another
